@@ -1,37 +1,37 @@
-//ã€Œæ°´æ³³éƒ¨ã®è¨˜éŒ²ç®¡ç†ã‚·ã‚¹ãƒ†ãƒ ã€ã‚’ä½œæˆã™ã‚‹ãŸã‚ã®C++ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã®ä¾‹ã‚’ä»¥ä¸‹ã«ç¤ºã—ã¾ã™ã€‚
-// ã“ã®ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¯ã€åå‰ã€ã‚¿ã‚¤ãƒ ã€æ—¥ä»˜ã€è‡ªå·±ãƒ™ã‚¹ãƒˆã€æ­´ä»£ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’ç®¡ç†ã—ã€è¨˜éŒ²ã‚’è¿½åŠ ã€è¡¨ç¤ºã€æ¤œç´¢ã™ã‚‹æ©Ÿèƒ½ã‚’æä¾›ã—ã¾ã™ã€‚
-// ã“ã®ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¯ã€ç°¡å˜ãªã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã¨ã—ã¦å®Ÿè£…ã•ã‚Œã¦ã„ã¾ã™ã€‚
-//ã€ãƒ‡ãƒ¼ã‚¿æ§‹é€ ã€‘
-// ãƒ¬ãƒ¼ã‚¹è¨˜éŒ² : åå‰(string)ã€ã‚¿ã‚¤ãƒ ã€è·é›¢ã€æ³³æ³•ã€æ—¥ä»˜(string).
-//ã€ç¨®ç›®é¸æŠã€‘
-// è·é›¢ã‚’é¸æŠ: 1.50m 2.100mã€€3.200m 
-// æ³³æ³•ã‚’é¸æŠ : 1.è‡ªç”±å½¢ 2.èƒŒæ³³ã 3.å¹³æ³³ã 4.ãƒã‚¿ãƒ•ãƒ©ã‚¤ 5.å€‹äººãƒ¡ãƒ‰ãƒ¬ãƒ¼
-// ã“ã®2ã¤ã®é¸æŠã‚’çµ„ã¿åˆã‚ã›ã¦ç¨®ç›®åŒºåˆ†(ä¾‹ : "100ï½è‡ªç”±å½¢")ã‚’æ±ºå®šã™ã‚‹
-//ã€ã‚¿ã‚¤ãƒ ã®å…¥åŠ›ãƒ»æ‰±ã„ã€‘
-// ã‚¿ã‚¤ãƒ ã¯ã€Œåˆ†:ç§’.ç§’ä¸‹2æ¡ã€å½¢å¼(ä¾‹ : "1:02.85" = 1åˆ†2ç§’85)ã®æ–‡å­—åˆ—ã§å…¥åŠ›ã‚’å—ã‘ä»˜ã‘ã‚‹
-// å†…éƒ¨çš„ã«ã¯åˆè¨ˆç§’æ•°(double)ã«å¤‰æ›ã—ã¦ä¿æŒãƒ»æ¯”è¼ƒã™ã‚‹(ä¾‹ : 1 : 02.85 â†’ 62.85ç§’)
-// è¡¨ç¤ºã™ã‚‹éš›ã¯å†ã³ã€Œåˆ†:ç§’.00ã€å½¢å¼ã«å¤‰æ›ã—ã¦å‡ºåŠ›ã™ã‚‹
-// æ—¥ä»˜ã¯ "YYYY/MM/DD" å½¢å¼(ä¾‹: "2026/01/24")ã®æ–‡å­—åˆ—ã§å…¥åŠ›ãƒ»ä¿å­˜ã™ã‚‹
-//ã€æ©Ÿèƒ½ã€‘
-// 1. è¨˜éŒ²å…¥åŠ›: åå‰ã€è·é›¢ã€æ³³æ³•ã€ã‚¿ã‚¤ãƒ (åˆ†:ç§’.00å½¢å¼)ã€æ—¥ä»˜ã‚’å…¥åŠ›ã—ã¦è¨˜éŒ²ã‚’è¿½åŠ 
-// 2. è‡ªå·±ãƒ™ã‚¹ãƒˆè‡ªå‹•æ›´æ–° : åŒã˜é¸æ‰‹ãƒ»åŒã˜ç¨®ç›®åŒºåˆ†(è·é›¢ + æ³³æ³•)ã§è‡ªå·±ãƒ™ã‚¹ãƒˆãªã‚‰ã€Œè‡ªå·±ãƒ™ã‚¹ãƒˆæ›´æ–°ï¼ã€ã¨è¡¨ç¤ºã—æ›´æ–°
-// 3. éƒ¨å†…æ­´ä»£ãƒ©ãƒ³ã‚­ãƒ³ã‚° : ç¨®ç›®åŒºåˆ†ã”ã¨ã«ãƒˆãƒƒãƒ—3ã‚’ä¿æŒã—ã€æ–°è¨˜éŒ²ãŒãƒ©ãƒ³ã‚¯ã‚¤ãƒ³ã—ãŸã‚‰æ›´æ–°é †ä½ã«å¿œã˜ã¦ã€Œæ­´ä»£â—‹ä½æ›´æ–°ï¼ã€ã¨è¡¨ç¤ºã—ã¦æ›´æ–°
-// ï¼ˆã‚¿ã‚¤ãƒ ãŒåŒã˜å ´åˆã¯ä¸¡è€…è¡¨ç¤ºã€‚ï¼‰
-// 4. åå‰æ¤œç´¢ : åå‰ã‚’å…¥åŠ›ã™ã‚‹ã¨ã€ãã®é¸æ‰‹ã®å…¨ãƒ¬ãƒ¼ã‚¹è¨˜éŒ²(ç¨®ç›®ãƒ»ã‚¿ã‚¤ãƒ ãƒ»æ—¥ä»˜)ã‚’ä¸€è¦§è¡¨ç¤º
-// 5. åå‰ + ç¨®ç›®æ¤œç´¢ : åå‰ã¨ç¨®ç›®ã‚’ä¸¡æ–¹å…¥åŠ›ã™ã‚‹ã¨ã€ãã®ç¨®ç›®ã®ã¿ã®è¨˜éŒ²(ã‚¿ã‚¤ãƒ ãƒ»æ—¥ä»˜)ã‚’ä¸€è¦§è¡¨ç¤ºï¼ˆã‚¿ã‚¤ãƒ ãŒé€Ÿã„é †)
-// 6. ãƒ™ã‚¹ãƒˆä¸€è¦§è¡¨ç¤º: åå‰ bestã€€ã¨å…¥åŠ›ã•ã‚ŒãŸå ´åˆã€
-// é€šå¸¸ã®åå‰æ¤œç´¢ã§ã¯ãªãã€ãã®é¸æ‰‹ã®å…¨ç¨®ç›®(è·é›¢Ã—æ³³æ³•ã®çµ„ã¿åˆã‚ã›å…¨ã¦)ã«ãŠã‘ã‚‹è‡ªå·±ãƒ™ã‚¹ãƒˆã‚¿ã‚¤ãƒ ã®ä¸€è¦§ã‚’è¡¨ç¤ºã™ã‚‹(è¨˜éŒ²ãŒãªã„ç¨®ç›®ã¯" "ã¨è¡¨ç¤º)
-//ã€å…¥åŠ›ãƒãƒªãƒ‡ãƒ¼ã‚·ãƒ§ãƒ³ã€‘
-// ã‚¿ã‚¤ãƒ ãŒã€Œåˆ†:ç§’.00ã€å½¢å¼ã¨ã—ã¦ä¸æ­£ãªå ´åˆã¯ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å‡ºã—ã¦å†å…¥åŠ›ã•ã›ã‚‹
-// æ—¥ä»˜ãŒ "YYYY/MM/DD" å½¢å¼ã¨ã—ã¦ä¸æ­£ãªå ´åˆã¯ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å‡ºã—ã¦å†å…¥åŠ›ã•ã›ã‚‹
-//ã€ãƒ‡ãƒ¼ã‚¿æ°¸ç¶šåŒ–ã€‘
-// å…¨è¨˜éŒ²ãƒ»ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã‚’CSVãƒ•ã‚¡ã‚¤ãƒ«ã«ä¿å­˜ã—ã€èµ·å‹•æ™‚ã«èª­ã¿è¾¼ã‚€
-//ã€ãƒ—ãƒ­ã‚°ãƒ©ãƒ æ§‹æˆã€‘
-// æ§‹é€ ä½“(Race, Rankingãªã©)ã§ãƒ‡ãƒ¼ã‚¿æ•´ç†
-// æ©Ÿèƒ½ã”ã¨ã«é–¢æ•°åˆ†å‰²(è¨˜éŒ²è¿½åŠ ã€ã‚¿ã‚¤ãƒ æ–‡å­—åˆ—â‡”ç§’æ•°å¤‰æ›ã€ãƒ™ã‚¹ãƒˆåˆ¤å®šã€ãƒ©ãƒ³ã‚­ãƒ³ã‚°åˆ¤å®šã€æ¤œç´¢ã€CSVå…¥å‡ºåŠ›)
+//u…‰j•”‚Ì‹L˜^ŠÇ—ƒVƒXƒeƒ€v‚ğì¬‚·‚é‚½‚ß‚ÌC++ƒvƒƒOƒ‰ƒ€‚Ì—á‚ğˆÈ‰º‚É¦‚µ‚Ü‚·B
+// ‚±‚ÌƒvƒƒOƒ‰ƒ€‚ÍA–¼‘OAƒ^ƒCƒ€A“ú•tA©ŒÈƒxƒXƒgA—ğ‘ãƒ‰ƒ“ƒLƒ“ƒO‚ğŠÇ—‚µA‹L˜^‚ğ’Ç‰ÁA•\¦AŒŸõ‚·‚é‹@”\‚ğ’ñ‹Ÿ‚µ‚Ü‚·B
+// ‚±‚ÌƒvƒƒOƒ‰ƒ€‚ÍAŠÈ’P‚ÈƒRƒ“ƒ\[ƒ‹ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚Æ‚µ‚ÄÀ‘•‚³‚ê‚Ä‚¢‚Ü‚·B
+//yƒf[ƒ^\‘¢z
+// ƒŒ[ƒX‹L˜^ : –¼‘O(string)Aƒ^ƒCƒ€A‹——£A‰j–@A“ú•t(string).
+//yí–Ú‘I‘ğz
+// ‹——£‚ğ‘I‘ğ: 1.50m 2.100m 3.200m
+// ‰j–@‚ğ‘I‘ğ : 1.©—RŒ` 2.”w‰j‚¬ 3.•½‰j‚¬ 4.ƒoƒ^ƒtƒ‰ƒC 5.ŒÂlƒƒhƒŒ[
+// ‚±‚Ì2‚Â‚Ì‘I‘ğ‚ğ‘g‚İ‡‚í‚¹‚Äí–Ú‹æ•ª(—á : "100‚©—RŒ`")‚ğŒˆ’è‚·‚é
+//yƒ^ƒCƒ€‚Ì“ü—ÍEˆµ‚¢z
+// ƒ^ƒCƒ€‚Íu•ª:•b.•b‰º2Œ…vŒ`®(—á : "1:02.85" = 1•ª2•b85)‚Ì•¶š—ñ‚Å“ü—Í‚ğó‚¯•t‚¯‚é
+// “à•”“I‚É‚Í‡Œv•b”(double)‚É•ÏŠ·‚µ‚Ä•ÛE”äŠr‚·‚é(—á : 1 : 02.85 ¨ 62.85•b)
+// •\¦‚·‚éÛ‚ÍÄ‚Ñu•ª:•b.00vŒ`®‚É•ÏŠ·‚µ‚Äo—Í‚·‚é
+// “ú•t‚Í "YYYY/MM/DD" Œ`®(—á: "2026/01/24")‚Ì•¶š—ñ‚Å“ü—ÍE•Û‘¶‚·‚é
+//y‹@”\z
+// 1. ‹L˜^“ü—Í: –¼‘OA‹——£A‰j–@Aƒ^ƒCƒ€(•ª:•b.00Œ`®)A“ú•t‚ğ“ü—Í‚µ‚Ä‹L˜^‚ğ’Ç‰Á
+// 2. ©ŒÈƒxƒXƒg©“®XV : “¯‚¶‘IèE“¯‚¶í–Ú‹æ•ª(‹——£ + ‰j–@)‚Å©ŒÈƒxƒXƒg‚È‚çu©ŒÈƒxƒXƒgXVIv‚Æ•\¦‚µXV
+// 3. •”“à—ğ‘ãƒ‰ƒ“ƒLƒ“ƒO : í–Ú‹æ•ª‚²‚Æ‚Éƒgƒbƒv3‚ğ•Û‚µAV‹L˜^‚ªƒ‰ƒ“ƒNƒCƒ“‚µ‚½‚çXV‡ˆÊ‚É‰‚¶‚Äu—ğ‘ã›ˆÊXVIv‚Æ•\¦‚µ‚ÄXV
+// iƒ^ƒCƒ€‚ª“¯‚¶ê‡‚Í—¼Ò•\¦Bj
+// 4. –¼‘OŒŸõ : –¼‘O‚ğ“ü—Í‚·‚é‚ÆA‚»‚Ì‘Iè‚Ì‘SƒŒ[ƒX‹L˜^(í–ÚEƒ^ƒCƒ€E“ú•t)‚ğˆê——•\¦
+// 5. –¼‘O + í–ÚŒŸõ : –¼‘O‚Æí–Ú‚ğ—¼•û“ü—Í‚·‚é‚ÆA‚»‚Ìí–Ú‚Ì‚İ‚Ì‹L˜^(ƒ^ƒCƒ€E“ú•t)‚ğˆê——•\¦iƒ^ƒCƒ€‚ª‘¬‚¢‡)
+// 6. ƒxƒXƒgˆê——•\¦: –¼‘O best@‚Æ“ü—Í‚³‚ê‚½ê‡A
+// ’Êí‚Ì–¼‘OŒŸõ‚Å‚Í‚È‚­A‚»‚Ì‘Iè‚Ì‘Sí–Ú(‹——£~‰j–@‚Ì‘g‚İ‡‚í‚¹‘S‚Ä)‚É‚¨‚¯‚é©ŒÈƒxƒXƒgƒ^ƒCƒ€‚Ìˆê——‚ğ•\¦‚·‚é(‹L˜^‚ª‚È‚¢í–Ú‚Í" "‚Æ•\¦)
+//y“ü—ÍƒoƒŠƒf[ƒVƒ‡ƒ“z
+// ƒ^ƒCƒ€‚ªu•ª:•b.00vŒ`®‚Æ‚µ‚Ä•s³‚Èê‡‚ÍƒGƒ‰[ƒƒbƒZ[ƒW‚ğo‚µ‚ÄÄ“ü—Í‚³‚¹‚é
+// “ú•t‚ª "YYYY/MM/DD" Œ`®‚Æ‚µ‚Ä•s³‚Èê‡‚ÍƒGƒ‰[ƒƒbƒZ[ƒW‚ğo‚µ‚ÄÄ“ü—Í‚³‚¹‚é
+//yƒf[ƒ^‰i‘±‰»z
+// ‘S‹L˜^Eƒ‰ƒ“ƒLƒ“ƒO‚ğCSVƒtƒ@ƒCƒ‹‚É•Û‘¶‚µA‹N“®‚É“Ç‚İ‚Ş
+//yƒvƒƒOƒ‰ƒ€\¬z
+// \‘¢‘Ì(Race, Ranking‚È‚Ç)‚Åƒf[ƒ^®—
+// ‹@”\‚²‚Æ‚ÉŠÖ”•ªŠ„(‹L˜^’Ç‰ÁAƒ^ƒCƒ€•¶š—ñÌ•b”•ÏŠ·AƒxƒXƒg”»’èAƒ‰ƒ“ƒLƒ“ƒO”»’èAŒŸõACSV“üo—Í)
 
-// æ°´æ³³éƒ¨ã®è¨˜éŒ²ç®¡ç†ã‚·ã‚¹ãƒ†ãƒ 
-// è¿½åŠ æ©Ÿèƒ½: è‡ªå·±ãƒ™ã‚¹ãƒˆè‡ªå‹•åˆ¤å®šãƒ»æ›´æ–°é€šçŸ¥ã€ç¨®ç›®ã”ã¨ã®ãƒ©ãƒ³ã‚­ãƒ³ã‚°(ãƒˆãƒƒãƒ—N)ã€æ¤œç´¢æ©Ÿèƒ½
+// …‰j•”‚Ì‹L˜^ŠÇ—ƒVƒXƒeƒ€
+// ’Ç‰Á‹@”\: ©ŒÈƒxƒXƒg©“®”»’èEXV’Ê’mAí–Ú‚²‚Æ‚Ìƒ‰ƒ“ƒLƒ“ƒO(ƒgƒbƒvN)AŒŸõ‹@”\
 // C++14
 
 #include <iostream>
@@ -48,16 +48,16 @@
 
 struct Record {
     std::string name;
-    std::string distance; // ä¾‹: "100m"
-    std::string stroke;   // ä¾‹: "è‡ªç”±å½¢"
-    double timeSec;       // åˆè¨ˆç§’æ•°ã§å†…éƒ¨ä¿æŒ (ä¾‹: 62.85)
+    std::string distance; // —á: "100m"
+    std::string stroke;   // —á: "©—RŒ`"
+    double timeSec;       // ‡Œv•b”‚Å“à•”•Û (—á: 62.85)
     std::string date;     // "YYYY/MM/DD"
 };
 
-const int TOP_N = 3; // ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã®ãƒˆãƒƒãƒ—N
+const int TOP_N = 3; // ƒ‰ƒ“ƒLƒ“ƒO‚ÌƒgƒbƒvN
 
-// ãƒ˜ãƒ«ãƒ‘ãƒ¼: æ™‚åˆ»æ–‡å­—åˆ— "M:SS.xx" ã¾ãŸã¯ "SS.xx" -> ç§’æ•°(double)
-// ä¸æ­£ãªã‚‰è² å€¤ã‚’è¿”ã™
+// ƒwƒ‹ƒp[: •¶š—ñ "M:SS.xx" ‚Ü‚½‚Í "SS.xx" -> •b”(double)
+// •s³‚È‚ç•‰’l‚ğ•Ô‚·
 double parseTimeToSeconds(const std::string& s) {
     std::regex re(R"((?:(\d+):)?([0-5]?\d)(?:\.(\d{1,2}))?)");
     std::smatch m;
@@ -78,7 +78,7 @@ double parseTimeToSeconds(const std::string& s) {
     return minutes * 60.0 + seconds + fraction;
 }
 
-// ç§’æ•° -> è¡¨ç¤ºç”¨ "M:SS.xx"
+// •b” -> •\¦—p "M:SS.xx"
 std::string formatSecondsToTime(double sec) {
     if (sec < 0) return "";
     int minutes = static_cast<int>(sec) / 60;
@@ -91,7 +91,7 @@ std::string formatSecondsToTime(double sec) {
     return oss.str();
 }
 
-// å˜ç´”ãªæ—¥ä»˜æ¤œè¨¼ "YYYY/MM/DD"
+// ’Pƒ‚È“ú•tŒŸØ "YYYY/MM/DD"
 bool validateDate(const std::string& d) {
     std::regex re(R"(^\d{4}/\d{2}/\d{2}$)");
     if (!std::regex_match(d, re)) return false;
@@ -104,12 +104,12 @@ bool validateDate(const std::string& d) {
     return true;
 }
 
-// ã‚¤ãƒ™ãƒ³ãƒˆã‚­ãƒ¼ç”Ÿæˆ (ä¾‹: "100m|è‡ªç”±å½¢")
+// ƒCƒxƒ“ƒgƒL[¶¬ (—á: "100m|©—RŒ`")
 std::string makeEventKey(const std::string& distance, const std::string& stroke) {
     return distance + "|" + stroke;
 }
 
-// æŒ‡å®šé¸æ‰‹ãƒ»æŒ‡å®šç¨®ç›®ã®è‡ªå·±ãƒ™ã‚¹ãƒˆã‚’è¿”ã™ (å­˜åœ¨ã—ãªã„å ´åˆã¯ -1)
+// w’è‘IèEw’èí–Ú‚Ì©ŒÈƒxƒXƒg‚ğ•Ô‚· (‘¶İ‚µ‚È‚¢ê‡‚Í -1)
 double findPersonalBest(const std::vector<Record>& records, const std::string& name, const std::string& eventKey) {
     double best = -1.0;
     for (const auto& r : records) {
@@ -120,7 +120,7 @@ double findPersonalBest(const std::vector<Record>& records, const std::string& n
     return best;
 }
 
-// æŒ‡å®šç¨®ç›®ã«ãŠã‘ã‚‹é¸æ‰‹ã”ã¨ã®è‡ªå·±ãƒ™ã‚¹ãƒˆä¸€è¦§ã‚’è¿”ã™ï¼ˆé€Ÿã„é †ï¼‰
+// w’èí–Ú‚É‚¨‚¯‚é‘Iè‚²‚Æ‚Ì©ŒÈƒxƒXƒgˆê——‚ğ•Ô‚·i‘¬‚¢‡j
 std::vector<Record> computeEventRanking(const std::vector<Record>& records, const std::string& eventKey) {
     std::map<std::string, Record> bestPerAthlete;
     for (const auto& r : records) {
@@ -138,13 +138,13 @@ std::vector<Record> computeEventRanking(const std::vector<Record>& records, cons
     return ranking;
 }
 
-// CSV èª­ã¿æ›¸ã (ç°¡æ˜“å®Ÿè£…)
+// CSV “Ç‚İ‘‚« (ŠÈˆÕÀ‘•)
 const std::string DB_FILENAME = "records.csv";
 
 void saveRecords(const std::vector<Record>& records) {
     std::ofstream ofs(DB_FILENAME, std::ios::trunc);
     if (!ofs) {
-        std::cerr << "ãƒ•ã‚¡ã‚¤ãƒ«æ›¸ãè¾¼ã¿ã«å¤±æ•—ã—ã¾ã—ãŸ: " << DB_FILENAME << "\n";
+        std::cerr << "ƒtƒ@ƒCƒ‹‘‚«‚İ‚É¸”s‚µ‚Ü‚µ‚½: " << DB_FILENAME << "\n";
         return;
     }
     ofs << "name,distance,stroke,timeSec,date\n";
@@ -178,7 +178,7 @@ std::vector<Record> loadRecords() {
 }
 
 int selectDistance() {
-    std::cout << "è·é›¢ã‚’é¸æŠã—ã¦ãã ã•ã„:\n1) 50m\n2) 100m\n3) 200m\né¸æŠç•ªå·: ";
+    std::cout << "‹——£‚ğ‘I‘ğ‚µ‚Ä‚­‚¾‚³‚¢:\n1) 50m\n2) 100m\n3) 200m\n‘I‘ğ”Ô†: ";
     int sel;
     if (!(std::cin >> sel)) { std::cin.clear(); std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); return -1; }
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -189,7 +189,7 @@ int selectDistance() {
 }
 
 int selectStroke() {
-    std::cout << "æ³³æ³•ã‚’é¸æŠã—ã¦ãã ã•ã„:\n1) è‡ªç”±å½¢\n2) èƒŒæ³³ã\n3) å¹³æ³³ã\n4) ãƒã‚¿ãƒ•ãƒ©ã‚¤\n5) å€‹äººãƒ¡ãƒ‰ãƒ¬ãƒ¼\né¸æŠç•ªå·: ";
+    std::cout << "‰j–@‚ğ‘I‘ğ‚µ‚Ä‚­‚¾‚³‚¢:\n1) ©—RŒ`\n2) ”w‰j‚¬\n3) •½‰j‚¬\n4) ƒoƒ^ƒtƒ‰ƒC\n5) ŒÂlƒƒhƒŒ[\n‘I‘ğ”Ô†: ";
     int sel;
     if (!(std::cin >> sel)) { std::cin.clear(); std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); return -1; }
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -199,22 +199,22 @@ int selectStroke() {
 
 std::string strokeName(int sel) {
     switch (sel) {
-    case 1: return "è‡ªç”±å½¢";
-    case 2: return "èƒŒæ³³ã";
-    case 3: return "å¹³æ³³ã";
-    case 4: return "ãƒã‚¿ãƒ•ãƒ©ã‚¤";
-    case 5: return "å€‹äººãƒ¡ãƒ‰ãƒ¬ãƒ¼";
+    case 1: return "©—RŒ`";
+    case 2: return "”w‰j‚¬";
+    case 3: return "•½‰j‚¬";
+    case 4: return "ƒoƒ^ƒtƒ‰ƒC";
+    case 5: return "ŒÂlƒƒhƒŒ[";
     }
     return "";
 }
 
 void showAll(const std::vector<Record>& records) {
     if (records.empty()) {
-        std::cout << "è¨˜éŒ²ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚\n";
+        std::cout << "‹L˜^‚Í‚ ‚è‚Ü‚¹‚ñB\n";
         return;
     }
-    std::cout << "å…¨è¨˜éŒ²ä¸€è¦§:\n";
-    std::cout << std::left << std::setw(16) << "åå‰" << std::setw(8) << "è·é›¢" << std::setw(10) << "æ³³æ³•" << std::setw(10) << "ã‚¿ã‚¤ãƒ " << std::setw(12) << "æ—¥ä»˜" << "\n";
+    std::cout << "‘S‹L˜^ˆê——:\n";
+    std::cout << std::left << std::setw(16) << "–¼‘O" << std::setw(8) << "‹——£" << std::setw(10) << "‰j–@" << std::setw(10) << "ƒ^ƒCƒ€" << std::setw(12) << "“ú•t" << "\n";
     std::cout << "----------------------------------------------------------------\n";
     for (const auto& r : records) {
         std::cout << std::left << std::setw(16) << r.name
@@ -227,17 +227,17 @@ void showAll(const std::vector<Record>& records) {
 
 void showRanking(const std::vector<Record>& records) {
     int dist = selectDistance();
-    if (dist <= 0) { std::cout << "ç„¡åŠ¹ãªè·é›¢é¸æŠã€‚\n"; return; }
+    if (dist <= 0) { std::cout << "–³Œø‚È‹——£‘I‘ğB\n"; return; }
     int st = selectStroke();
-    if (st <= 0) { std::cout << "ç„¡åŠ¹ãªæ³³æ³•é¸æŠã€‚\n"; return; }
+    if (st <= 0) { std::cout << "–³Œø‚È‰j–@‘I‘ğB\n"; return; }
     std::string eventKey = makeEventKey(std::to_string(dist) + "m", strokeName(st));
     auto ranking = computeEventRanking(records, eventKey);
     if (ranking.empty()) {
-        std::cout << "è©²å½“ç¨®ç›®ã®è¨˜éŒ²ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚\n";
+        std::cout << "ŠY“–í–Ú‚Ì‹L˜^‚Í‚ ‚è‚Ü‚¹‚ñB\n";
         return;
     }
-    std::cout << eventKey << " ã®ãƒ©ãƒ³ã‚­ãƒ³ã‚°ï¼ˆãƒˆãƒƒãƒ— " << TOP_N << "ï¼‰:\n";
-    std::cout << std::left << std::setw(4) << "ä½" << std::setw(16) << "åå‰" << std::setw(10) << "ã‚¿ã‚¤ãƒ " << std::setw(12) << "æ—¥ä»˜" << "\n";
+    std::cout << eventKey << " ‚Ìƒ‰ƒ“ƒLƒ“ƒOiƒgƒbƒv " << TOP_N << "j:\n";
+    std::cout << std::left << std::setw(4) << "ˆÊ" << std::setw(16) << "–¼‘O" << std::setw(10) << "ƒ^ƒCƒ€" << std::setw(12) << "“ú•t" << "\n";
     std::cout << "--------------------------------------\n";
     int rank = 1;
     for (const auto& r : ranking) {
@@ -248,58 +248,58 @@ void showRanking(const std::vector<Record>& records) {
 }
 
 void searchByName(const std::vector<Record>& records) {
-    std::cout << "æ¤œç´¢ã™ã‚‹åå‰: ";
+    std::cout << "ŒŸõ‚·‚é–¼‘O: ";
     std::string name;
     std::getline(std::cin, name);
-    if (name.empty()) { std::cout << "åå‰ã¯å¿…é ˆã§ã™ã€‚\n"; return; }
+    if (name.empty()) { std::cout << "–¼‘O‚Í•K{‚Å‚·B\n"; return; }
     std::vector<Record> found;
     for (const auto& r : records) if (r.name == name) found.push_back(r);
     if (found.empty()) {
-        std::cout << "è©²å½“ã™ã‚‹è¨˜éŒ²ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚\n";
+        std::cout << "ŠY“–‚·‚é‹L˜^‚Í‚ ‚è‚Ü‚¹‚ñB\n";
         return;
     }
-    std::cout << name << " ã®å…¨è¨˜éŒ²:\n";
-    std::cout << std::left << std::setw(8) << "è·é›¢" << std::setw(10) << "æ³³æ³•" << std::setw(10) << "ã‚¿ã‚¤ãƒ " << std::setw(12) << "æ—¥ä»˜" << "\n";
+    std::cout << name << " ‚Ì‘S‹L˜^:\n";
+    std::cout << std::left << std::setw(8) << "‹——£" << std::setw(10) << "‰j–@" << std::setw(10) << "ƒ^ƒCƒ€" << std::setw(12) << "“ú•t" << "\n";
     for (const auto& r : found) {
         std::cout << std::left << std::setw(8) << r.distance << std::setw(10) << r.stroke << std::setw(10) << formatSecondsToTime(r.timeSec) << std::setw(12) << r.date << "\n";
     }
 }
 
 void searchByNameAndEvent(const std::vector<Record>& records) {
-    std::cout << "æ¤œç´¢ã™ã‚‹åå‰: ";
+    std::cout << "ŒŸõ‚·‚é–¼‘O: ";
     std::string name;
     std::getline(std::cin, name);
-    if (name.empty()) { std::cout << "åå‰ã¯å¿…é ˆã§ã™ã€‚\n"; return; }
+    if (name.empty()) { std::cout << "–¼‘O‚Í•K{‚Å‚·B\n"; return; }
     int dist = selectDistance();
-    if (dist <= 0) { std::cout << "ç„¡åŠ¹ãªè·é›¢é¸æŠã€‚\n"; return; }
+    if (dist <= 0) { std::cout << "–³Œø‚È‹——£‘I‘ğB\n"; return; }
     int st = selectStroke();
-    if (st <= 0) { std::cout << "ç„¡åŠ¹ãªæ³³æ³•é¸æŠã€‚\n"; return; }
+    if (st <= 0) { std::cout << "–³Œø‚È‰j–@‘I‘ğB\n"; return; }
     std::string eventKey = makeEventKey(std::to_string(dist) + "m", strokeName(st));
     std::vector<Record> found;
     for (const auto& r : records) {
         if (r.name == name && makeEventKey(r.distance, r.stroke) == eventKey) found.push_back(r);
     }
     if (found.empty()) {
-        std::cout << "è©²å½“ã™ã‚‹è¨˜éŒ²ã¯ã‚ã‚Šã¾ã›ã‚“ã€‚\n";
+        std::cout << "ŠY“–‚·‚é‹L˜^‚Í‚ ‚è‚Ü‚¹‚ñB\n";
         return;
     }
     std::sort(found.begin(), found.end(), [](const Record& a, const Record& b) { return a.timeSec < b.timeSec; });
-    std::cout << name << " ã® " << eventKey << " è¨˜éŒ²ï¼ˆé€Ÿã„é †ï¼‰:\n";
-    std::cout << std::left << std::setw(10) << "ã‚¿ã‚¤ãƒ " << std::setw(12) << "æ—¥ä»˜" << "\n";
+    std::cout << name << " ‚Ì " << eventKey << " ‹L˜^i‘¬‚¢‡j:\n";
+    std::cout << std::left << std::setw(10) << "ƒ^ƒCƒ€" << std::setw(12) << "“ú•t" << "\n";
     for (const auto& r : found) {
         std::cout << std::left << std::setw(10) << formatSecondsToTime(r.timeSec) << std::setw(12) << r.date << "\n";
     }
 }
 
 void showBestList(const std::vector<Record>& records) {
-    std::cout << "ãƒ™ã‚¹ãƒˆä¸€è¦§ã‚’è¡¨ç¤ºã™ã‚‹åå‰: ";
+    std::cout << "ƒxƒXƒgˆê——‚ğ•\¦‚·‚é–¼‘O: ";
     std::string name;
     std::getline(std::cin, name);
-    if (name.empty()) { std::cout << "åå‰ã¯å¿…é ˆã§ã™ã€‚\n"; return; }
+    if (name.empty()) { std::cout << "–¼‘O‚Í•K{‚Å‚·B\n"; return; }
     std::vector<int> distances = { 50, 100, 200 };
     std::vector<int> strokes = { 1,2,3,4,5 };
-    std::cout << name << " ã®ç¨®ç›®åˆ¥ãƒ™ã‚¹ãƒˆä¸€è¦§:\n";
-    std::cout << std::left << std::setw(12) << "ç¨®ç›®" << std::setw(10) << "ã‚¿ã‚¤ãƒ " << std::setw(12) << "æ—¥ä»˜" << "\n";
+    std::cout << name << " ‚Ìí–Ú•ÊƒxƒXƒgˆê——:\n";
+    std::cout << std::left << std::setw(12) << "í–Ú" << std::setw(10) << "ƒ^ƒCƒ€" << std::setw(12) << "“ú•t" << "\n";
     for (int d : distances) {
         for (int s : strokes) {
             std::string distStr = std::to_string(d) + "m";
@@ -322,28 +322,28 @@ void showBestList(const std::vector<Record>& records) {
     }
 }
 
-// è¨˜éŒ²è¿½åŠ : è‡ªå·±ãƒ™ã‚¹ãƒˆã¨ãƒ©ãƒ³ã‚­ãƒ³ã‚°ã®å¤‰åŒ–ã‚’åˆ¤å®šã—ã¦é€šçŸ¥
+// ‹L˜^’Ç‰Á: ©ŒÈƒxƒXƒg‚Æƒ‰ƒ“ƒLƒ“ƒO‚Ì•Ï‰»‚ğ”»’è‚µ‚Ä’Ê’m
 void addRecord(std::vector<Record>& records) {
     Record r;
-    std::cout << "é¸æ‰‹å: ";
+    std::cout << "‘Iè–¼: ";
     std::getline(std::cin, r.name);
-    if (r.name.empty()) { std::cout << "åå‰ã¯å¿…é ˆã§ã™ã€‚\n"; return; }
+    if (r.name.empty()) { std::cout << "–¼‘O‚Í•K{‚Å‚·B\n"; return; }
 
     int dist = selectDistance();
-    if (dist <= 0) { std::cout << "ç„¡åŠ¹ãªè·é›¢é¸æŠã€‚\n"; return; }
+    if (dist <= 0) { std::cout << "–³Œø‚È‹——£‘I‘ğB\n"; return; }
     r.distance = std::to_string(dist) + "m";
 
     int st = selectStroke();
-    if (st <= 0) { std::cout << "ç„¡åŠ¹ãªæ³³æ³•é¸æŠã€‚\n"; return; }
+    if (st <= 0) { std::cout << "–³Œø‚È‰j–@‘I‘ğB\n"; return; }
     r.stroke = strokeName(st);
 
     while (true) {
         std::string timeInput;
-        std::cout << "ã‚¿ã‚¤ãƒ ã‚’å…¥åŠ› (ä¾‹ 1:02.85 ã¾ãŸã¯ 62.85): ";
+        std::cout << "ƒ^ƒCƒ€‚ğ“ü—Í (—á 1:02.85 ‚Ü‚½‚Í 62.85): ";
         std::getline(std::cin, timeInput);
         double t = parseTimeToSeconds(timeInput);
         if (t < 0) {
-            std::cout << "ã‚¿ã‚¤ãƒ å½¢å¼ãŒä¸æ­£ã§ã™ã€‚å†å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚\n";
+            std::cout << "ƒ^ƒCƒ€Œ`®‚ª•s³‚Å‚·BÄ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B\n";
             continue;
         }
         r.timeSec = t;
@@ -351,10 +351,10 @@ void addRecord(std::vector<Record>& records) {
     }
 
     while (true) {
-        std::cout << "æ—¥ä»˜ã‚’å…¥åŠ› (YYYY/MM/DD): ";
+        std::cout << "“ú•t‚ğ“ü—Í (YYYY/MM/DD): ";
         std::getline(std::cin, r.date);
         if (!validateDate(r.date)) {
-            std::cout << "æ—¥ä»˜å½¢å¼ãŒä¸æ­£ã§ã™ã€‚å†å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚\n";
+            std::cout << "“ú•tŒ`®‚ª•s³‚Å‚·BÄ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B\n";
             continue;
         }
         break;
@@ -364,13 +364,13 @@ void addRecord(std::vector<Record>& records) {
     double oldBest = findPersonalBest(records, r.name, eventKey);
     auto oldRanking = computeEventRanking(records, eventKey);
 
-    // è¿½åŠ 
+    // ’Ç‰Á
     records.push_back(r);
     saveRecords(records);
 
     double newBest = findPersonalBest(records, r.name, eventKey);
     if (oldBest < 0 || newBest < oldBest) {
-        std::cout << "è‡ªå·±ãƒ™ã‚¹ãƒˆæ›´æ–°ï¼ (" << r.name << " - " << r.distance << " " << r.stroke << " " << formatSecondsToTime(newBest) << ")\n";
+        std::cout << "©ŒÈƒxƒXƒgXVI (" << r.name << " - " << r.distance << " " << r.stroke << " " << formatSecondsToTime(newBest) << ")\n";
     }
 
     auto newRanking = computeEventRanking(records, eventKey);
@@ -383,24 +383,24 @@ void addRecord(std::vector<Record>& records) {
     int oldPos = findPos(oldRanking, r.name);
     int newPos = findPos(newRanking, r.name);
     if (newPos > 0 && (oldPos == 0 || newPos < oldPos) && newPos <= TOP_N) {
-        std::cout << "æ­´ä»£" << newPos << "ä½æ›´æ–°ï¼ (" << eventKey << ")\n";
+        std::cout << "—ğ‘ã" << newPos << "ˆÊXVI (" << eventKey << ")\n";
     }
 
-    std::cout << "è¨˜éŒ²ã‚’ä¿å­˜ã—ã¾ã—ãŸ: " << r.name << " - " << r.distance << " " << r.stroke << " " << formatSecondsToTime(r.timeSec) << " (" << r.date << ")\n";
+    std::cout << "‹L˜^‚ğ•Û‘¶‚µ‚Ü‚µ‚½: " << r.name << " - " << r.distance << " " << r.stroke << " " << formatSecondsToTime(r.timeSec) << " (" << r.date << ")\n";
 }
 
 int main() {
-    std::cout << "æ°´æ³³éƒ¨ è¨˜éŒ²ç®¡ç†ï¼ˆè‡ªå·±ãƒ™ã‚¹ãƒˆãƒ»ãƒ©ãƒ³ã‚­ãƒ³ã‚°ãƒ»æ¤œç´¢å¯¾å¿œï¼‰\n";
+    std::cout << "…‰j•” ‹L˜^ŠÇ—i©ŒÈƒxƒXƒgEƒ‰ƒ“ƒLƒ“ƒOEŒŸõ‘Î‰j\n";
     auto records = loadRecords();
-    if (!records.empty()) std::cout << "è¨˜éŒ²ã‚’ " << records.size() << " ä»¶èª­ã¿è¾¼ã¿ã¾ã—ãŸã€‚\n";
+    if (!records.empty()) std::cout << "‹L˜^‚ğ " << records.size() << " Œ“Ç‚İ‚İ‚Ü‚µ‚½B\n";
 
     while (true) {
-        std::cout << "\nãƒ¡ãƒ‹ãƒ¥ãƒ¼:\n1) è¨˜éŒ²å…¥åŠ›\n2) å…¨è¨˜éŒ²è¡¨ç¤º\n3) ãƒ©ãƒ³ã‚­ãƒ³ã‚°è¡¨ç¤ºï¼ˆç¨®ç›®é¸æŠï¼‰\n4) åå‰æ¤œç´¢\n5) åå‰ + ç¨®ç›®æ¤œç´¢\n6) ãƒ™ã‚¹ãƒˆä¸€è¦§è¡¨ç¤º\n7) çµ‚äº†\né¸æŠ: ";
+        std::cout << "\nƒƒjƒ…[:\n1) ‹L˜^“ü—Í\n2) ‘S‹L˜^•\¦\n3) ƒ‰ƒ“ƒLƒ“ƒO•\¦ií–Ú‘I‘ğj\n4) –¼‘OŒŸõ\n5) –¼‘O + í–ÚŒŸõ\n6) ƒxƒXƒgˆê——•\¦\n7) I—¹\n‘I‘ğ: ";
         int sel;
         if (!(std::cin >> sel)) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "ç„¡åŠ¹ãªå…¥åŠ›ã§ã™ã€‚\n";
+            std::cout << "–³Œø‚È“ü—Í‚Å‚·B\n";
             continue;
         }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -424,10 +424,10 @@ int main() {
             showBestList(records);
             break;
         case 7:
-            std::cout << "çµ‚äº†ã—ã¾ã™ã€‚\n";
+            std::cout << "I—¹‚µ‚Ü‚·B\n";
             return 0;
         default:
-            std::cout << "ç„¡åŠ¹ãªé¸æŠã§ã™ã€‚\n";
+            std::cout << "–³Œø‚È‘I‘ğ‚Å‚·B\n";
         }
     }
     return 0;
